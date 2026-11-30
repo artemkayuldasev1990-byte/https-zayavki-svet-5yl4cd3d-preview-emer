@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Административная панель сервиса заявок ЖК «Стремление к Свету»">
+  <meta name="theme-color" content="#0d9488">
+  <title>Админ-панель — Стремление к Свету</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header header-admin" role="banner">
+    <div class="container header-inner">
+      <a href="admin.html" class="logo" aria-label="Админ-панель ЖК Стремление к Свету">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M16 6L24 14V26L16 30L8 26V14L16 6Z" stroke="white" stroke-width="2" fill="none"/>
+          <circle cx="16" cy="18" r="3" fill="white"/>
+        </svg>
+        <span class="logo-text">Админ-панель</span>
+      </a>
+      <nav class="nav" aria-label="Навигация админа">
+        <a href="index.html" target="_blank" rel="noopener" class="nav-link">Публичный сайт</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="logout-btn" aria-label="Выйти из админ-панели">Выйти</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" role="complementary" aria-label="Фильтры и поиск">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Фильтры</h2>
+        <button type="button" class="btn btn-ghost btn-sm sidebar-toggle" id="sidebar-toggle" aria-expanded="true" aria-controls="sidebar-filters">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-filters" id="sidebar-filters">
+        <form id="filter-form" class="filter-form">
+          <div class="filter-group">
+            <label for="search" class="filter-label">Поиск</label>
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="search" name="search" class="form-input" placeholder="Квартира, телефон, № заявки..." aria-label="Поиск по заявкам">
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group">
+              <label for="filter-building" class="filter-label">Корпус</label>
+              <select id="filter-building" name="building" class="form-select form-select-sm">
+                <option value="">Все корпуса</option>
+                <option value="1ВК1">1ВК1</option>
+                <option value="1ВК2">1ВК2</option>
+                <option value="1ВК3">1ВК3</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-entrance" class="filter-label">Подъезд</label>
+              <input type="number" id="filter-entrance" name="entrance" class="form-input form-input-sm" placeholder="№" min="1" max="20" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-category" class="filter-label">Категория</label>
+            <select id="filter-category" name="category" class="form-select form-select-sm">
+              <option value="">Все категории</option>
+              <option value="intercom">Домофон</option>
+              <option value="access">Доступ / Дверь</option>
+              <option value="cctv">Видеонаблюдение</option>
+              <option value="equipment">Оборудование</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-status" class="filter-label">Статус</label>
+            <select id="filter-status" name="status" class="form-select form-select-sm">
+              <option value="">Все статусы</option>
+              <option value="new">Новая</option>
+              <option value="accepted">Принята</option>
+              <option value="in_progress">В работе</option>
+              <option value="done">Выполнена</option>
+              <option value="rejected">Отклонена</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-date-from" class="filter-label">Дата от</label>
+            <input type="date" id="filter-date-from" name="date_from" class="form-input form-input-sm">
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-date-to" class="filter-label">Дата до</label>
+            <input type="date" id="filter-date-to" name="date_to" class="form-input form-input-sm">
+          </div>
+
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Применить</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-filters">Сбросить</button>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="export-csv" aria-label="Экспорт в CSV">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Экспорт CSV</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <main class="admin-main" role="main">
+      <div class="admin-header">
+        <div class="admin-header-left">
+          <h1 class="admin-title">Заявки жителей</h1>
+          <div class="admin-counters" aria-live="polite" aria-label="Счётчики заявок">
+            <span class="counter counter-new" data-status="new"><span class="counter-value">0</span> Новые</span>
+            <span class="counter counter-pending" data-status="pending"><span class="counter-value">0</span> Не выполненные</span>
+            <span class="counter counter-total" data-status="total"><span class="counter-value">0</span> Всего</span>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <button type="button" class="btn btn-primary" id="refresh-btn" aria-label="Обновить список">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrapper" role="region" aria-label="Таблица заявок" tabindex="0">
+        <table class="requests-table" id="requests-table">
+          <thead>
+            <tr>
+              <th scope="col" data-sort="ticket_number">№ заявки <button class="sort-btn" aria-label="Сортировать по номеру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 5 5 12"/></svg></button></th>
+              <th scope="col" data-sort="created_at">Дата <button class="sort-btn" aria-label="Сортировать по дате"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 5 5 12"/></svg></button></th>
+              <th scope="col" data-sort="address">Адрес</th>
+              <th scope="col" data-sort="category">Категория</th>
+              <th scope="col" data-sort="resident_name">Жилец</th>
+              <th scope="col" data-sort="phone">Телефон</th>
+              <th scope="col" data-sort="status">Статус</th>
+              <th scope="col"><span class="visually-hidden">Действия</span></th>
+            </tr>
+          </thead>
+          <tbody id="requests-tbody">
+            <tr class="loading-row">
+              <td colspan="8" class="loading-cell">
+                <div class="loading-state">
+                  <svg class="spinner" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="31.4 31.4"/></svg>
+                  <span>Загрузка заявок…</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination" id="pagination" aria-label="Пагинация" hidden>
+        <button type="button" class="btn btn-ghost btn-sm" id="prev-page" aria-label="Предыдущая страница" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="page-info" id="page-info">Страница 1 из 1</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="next-page" aria-label="Следующая страница" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <p class="empty-state" id="empty-state" hidden>Заявок не найдено. Попробуйте изменить фильтры.</p>
+    </main>
+  </div>
+
+  <div class="modal modal-detail" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-backdrop" tabindex="-1"></div>
+    <div class="modal-content modal-content-lg">
+      <header class="modal-header">
+        <h3 id="detail-title" class="modal-title">Заявка <span id="detail-ticket"></span></h3>
+        <button type="button" class="btn-icon modal-close-btn" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+      <div class="modal-body" id="detail-body"></div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-ghost modal-close-btn">Закрыть</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal modal-edit" id="edit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <div class="modal-backdrop" tabindex="-1"></div>
+    <div class="modal-content modal-content-lg">
+      <header class="modal-header">
+        <h3 id="edit-title" class="modal-title">Редактировать заявку</h3>
+        <button type="button" class="btn-icon modal-close-btn" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+      <form id="edit-form" class="edit-form" novalidate>
+        <input type="hidden" name="id" id="edit-id">
+        <div class="edit-grid">
+          <div class="form-group">
+            <label for="edit-status" class="form-label">Статус <span class="required" aria-hidden="true">*</span></label>
+            <select id="edit-status" name="status" class="form-select" required>
+              <option value="new">Новая</option>
+              <option value="accepted">Принята</option>
+              <option value="in_progress">В работе</option>
+              <option value="done">Выполнена</option>
+              <option value="rejected">Отклонена</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-category" class="form-label">Категория</label>
+            <select id="edit-category" name="category" class="form-select">
+              <option value="intercom">Домофон</option>
+              <option value="access">Доступ / Дверь</option>
+              <option value="cctv">Видеонаблюдение</option>
+              <option value="equipment">Оборудование</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-comment" class="form-label">Комментарий администратора</label>
+          <textarea id="edit-comment" name="admin_comment" class="form-textarea" rows="3" placeholder="Комментарий для жителя или внутренний..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="edit-resolution" class="form-label">Решение / Комментарий к выполнению</label>
+          <textarea id="edit-resolution" name="resolution" class="form-textarea" rows="3" placeholder="Что сделано, когда, кем..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost modal-close-btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" id="save-edit-btn">
+            <span class="btn-text">Сохранить</span>
+            <span class="btn-loader" hidden><svg class="spinner" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="31.4 31.4"/></svg></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal modal-delete" id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-title">
+    <div class="modal-backdrop" tabindex="-1"></div>
+    <div class="modal-content">
+      <div class="modal-icon modal-icon-warning" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3 id="delete-title" class="modal-title">Удалить заявку?</h3>
+      <p class="modal-text">Заявка <strong id="delete-ticket"></strong> будет удалена безвозвратно. Это действие нельзя отменить.</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost modal-close-btn">Отмена</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-label="Уведомления"></div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

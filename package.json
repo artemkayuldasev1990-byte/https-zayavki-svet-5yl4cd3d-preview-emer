@@ -1,0 +1,19 @@
+{
+  "name": "stremlenie-k-svetu-requests",
+  "version": "1.0.0",
+  "description": "Сервис приёма заявок жителей ЖК «Стремление к Свету»",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev . --binding SUPABASE_URL --binding SUPABASE_ANON_KEY --binding SUPABASE_SERVICE_ROLE_KEY --binding RESEND_API_KEY --binding ADMIN_PASSWORD --binding JWT_SECRET",
+    "deploy": "wrangler pages deploy .",
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset"
+  },
+  "devDependencies": {
+    "wrangler": "^3.60.0"
+  },
+  "dependencies": {
+    "jose": "^5.2.0",
+    "@supabase/supabase-js": "^2.39.0"
+  }
+}

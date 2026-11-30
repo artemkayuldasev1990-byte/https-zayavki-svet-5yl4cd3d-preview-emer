@@ -1,0 +1,21 @@
+name = "stremlenie-k-svetu-requests"
+compatibility_date = "2024-11-30"
+pages_build_output_dir = "."
+
+[functions]
+node_compat = true
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "your-kv-namespace-id"
+preview_id = "your-preview-kv-namespace-id"
+
+[vars]
+# Supabase configuration (set in Cloudflare dashboard)
+# SUPABASE_URL = "https://your-project.supabase.co"
+# SUPABASE_ANON_KEY = "your-anon-key"
+# SUPABASE_SERVICE_ROLE_KEY = "your-service-role-key"
+# RESEND_API_KEY = "re_xxxxxxxxxxxx"
+# ADMIN_PASSWORD = "your-secure-password"
+# JWT_SECRET = "your-32-char-secret-key"
+# ADMIN_URL = "https://your-domain.pages.dev"
